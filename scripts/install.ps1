@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [string]$CodexHome = $(if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME ".codex" }),
     [switch]$ConfigureMatlabMcp = $true,
@@ -9,6 +9,24 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+
+# Keep Windows PowerShell 5.1 and PowerShell 7+ on UTF-8 so Chinese paths and
+# localized terminal output do not become mojibake on Chinese Windows systems.
+if ($env:OS -eq "Windows_NT" -and (Get-Command chcp.com -ErrorAction SilentlyContinue)) {
+    chcp.com 65001 > $null
+}
+$script:Utf8NoBomEncoding = New-Object System.Text.UTF8Encoding $false
+[Console]::InputEncoding = $script:Utf8NoBomEncoding
+[Console]::OutputEncoding = $script:Utf8NoBomEncoding
+$OutputEncoding = $script:Utf8NoBomEncoding
+
+function Set-Utf8NoBomContent {
+    param(
+        [string]$Path,
+        [string]$Value
+    )
+    [System.IO.File]::WriteAllText($Path, $Value, $script:Utf8NoBomEncoding)
+}
 
 function Write-Step {
     param([string]$Message)
@@ -57,7 +75,7 @@ tool_timeout_sec = $ToolTimeoutSec
         if (-not (Test-Path -LiteralPath $parent)) {
             New-Item -ItemType Directory -Path $parent | Out-Null
         }
-        Set-Content -LiteralPath $ConfigPath -Value $newBlock -Encoding UTF8
+        Set-Utf8NoBomContent -Path $ConfigPath -Value $newBlock
         return "created"
     }
 
@@ -66,7 +84,7 @@ tool_timeout_sec = $ToolTimeoutSec
 
     if ($content -match $pattern) {
         $updated = [regex]::Replace($content, $pattern, $newBlock + "`r`n")
-        Set-Content -LiteralPath $ConfigPath -Value $updated -Encoding UTF8
+        Set-Utf8NoBomContent -Path $ConfigPath -Value $updated
         return "updated"
     }
 
@@ -75,7 +93,7 @@ tool_timeout_sec = $ToolTimeoutSec
     }
 
     $content += "`r`n" + $newBlock + "`r`n"
-    Set-Content -LiteralPath $ConfigPath -Value $content -Encoding UTF8
+    Set-Utf8NoBomContent -Path $ConfigPath -Value $content
     return "appended"
 }
 

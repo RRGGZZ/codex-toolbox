@@ -59,6 +59,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
 
 For custom MATLAB locations, set `MATLAB_MCP_SERVER` and `MATLAB_ROOT`, or pass `-MatlabMcpServer` and `-MatlabRoot`.
 
+The PowerShell installer is saved as UTF-8 with BOM and sets the console and file output encoding to UTF-8. This prevents Chinese paths or localized output from becoming mojibake on Windows PowerShell 5.1 and newer PowerShell versions.
+
 What the scripts do:
 
 1. Verifies the repo-local toolbox surfaces exist.
