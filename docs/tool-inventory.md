@@ -6,7 +6,7 @@ This inventory is based on the Codex environment visible from this machine on `2
 
 | Name | Status | Source | Config surface | Notes |
 | --- | --- | --- | --- | --- |
-| `matlab` | configured | local MATLAB Agentic Toolkit install | `~/.codex/config.toml` | Uses `matlab-mcp-core-server.exe` and MATLAB `R2024b` on this machine |
+| `matlab` | configured | local MATLAB Agentic Toolkit install | `~/.codex/config.toml` | Current source environment used `matlab-mcp-core-server.exe` and MATLAB `R2024b`; Linux hosts should point the installer at their local `matlab-mcp-core-server` and MATLAB root |
 
 ## 2. MCP Resources
 
@@ -130,7 +130,7 @@ These are not user-installed skills, but they are part of the actual usable tool
 | --- | --- | --- | --- |
 | Repo-local skill `codex-toolbox` | yes | yes | Shipped directly in this repo |
 | Repo-local plugin `codex-toolbox` | yes | yes | Shipped directly in this repo |
-| `matlab` global MCP block | no | partial | Installer can wire config if local toolkit exists |
+| `matlab` global MCP block | no | partial | `scripts/install.sh` and `scripts/install.ps1` can wire config if local toolkit paths exist or are provided |
 | Browser bundled plugin | no | no | Documented only; supplied by Codex/OpenAI bundle |
 | System skills | no | no | Documented only; supplied by Codex |
 | `vibe` / `vibe-upgrade` | no | documented | Upstream known, not vendored here |

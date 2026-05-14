@@ -27,7 +27,29 @@ Some capabilities are not purely repo-local:
 - local/manual skills such as the currently installed `ppt-master`
   These require a separate source or manual copy path
 
-## Windows install
+## Linux/macOS install
+
+From the repository root:
+
+```bash
+./scripts/install.sh
+```
+
+To wire MATLAB MCP on a Linux host when auto-detection is not enough, provide the local paths explicitly:
+
+```bash
+MATLAB_MCP_SERVER="$HOME/.matlab/agentic-toolkits/bin/matlab-mcp-core-server" \
+MATLAB_ROOT="/usr/local/MATLAB/R2024b" \
+./scripts/install.sh
+```
+
+To only verify repo-local Codex surfaces without editing `~/.codex/config.toml`:
+
+```bash
+./scripts/install.sh --no-matlab-mcp
+```
+
+## PowerShell install
 
 From the repository root:
 
@@ -35,7 +57,11 @@ From the repository root:
 powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
 ```
 
-What the script does:
+For custom MATLAB locations, set `MATLAB_MCP_SERVER` and `MATLAB_ROOT`, or pass `-MatlabMcpServer` and `-MatlabRoot`.
+
+The PowerShell installer is saved as UTF-8 with BOM and sets the console and file output encoding to UTF-8. This prevents Chinese paths or localized output from becoming mojibake on Windows PowerShell 5.1 and newer PowerShell versions.
+
+What the scripts do:
 
 1. Verifies the repo-local toolbox surfaces exist.
 2. Detects the local MATLAB toolkit installation.
