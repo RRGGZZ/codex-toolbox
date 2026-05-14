@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Toolbox"
+  short_description: "Explain and verify the Codex toolbox plugin contents"
+  default_prompt: "Use $codex-toolbox to explain the toolbox repository and verify its setup."

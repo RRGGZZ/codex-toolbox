@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "matlab-template": {
+      "command": "C:\\Users\\R\\.matlab\\agentic-toolkits\\bin\\matlab-mcp-core-server.exe",
+      "args": [
+        "--matlab-root",
+        "D:\\Program Files\\MATLAB\\R2024b",
+        "--matlab-display-mode",
+        "desktop"
+      ],
+      "note": "Template matching the current machine. Prefer scripts/install.ps1 to wire the global Codex config."
+    }
+  }
+}

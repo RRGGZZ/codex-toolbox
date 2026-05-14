@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Toolbox"
+  short_description: "Inventory and explain the Codex tool stack in this repository"
+  default_prompt: "Use $codex-toolbox to explain the skills, plugins, and MCP servers documented in this repo."

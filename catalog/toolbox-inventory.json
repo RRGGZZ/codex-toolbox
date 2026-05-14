@@ -1,0 +1,103 @@
+{
+  "generated_on": "2026-05-14",
+  "workspace_root": "C:\\Users\\R\\Documents\\Codex\\2026-05-14\\codex-mcp-skill-https-github-com",
+  "codex_home": "C:\\Users\\R\\.codex",
+  "mcp_servers": [
+    {
+      "name": "matlab",
+      "status": "configured",
+      "config_surface": "~/.codex/config.toml",
+      "command": "C:\\Users\\R\\.matlab\\agentic-toolkits\\bin\\matlab-mcp-core-server.exe",
+      "matlab_root": "D:\\Program Files\\MATLAB\\R2024b"
+    }
+  ],
+  "mcp_resources": [
+    {
+      "server": "matlab",
+      "uri": "guidelines://coding",
+      "name": "matlab_coding_guidelines"
+    },
+    {
+      "server": "matlab",
+      "uri": "guidelines://plain-text-live-code",
+      "name": "plain_text_live_code_guidelines"
+    }
+  ],
+  "plugins": [
+    {
+      "name": "Browser",
+      "status": "enabled",
+      "source": "openai-bundled",
+      "skills": [
+        "browser"
+      ]
+    },
+    {
+      "name": "codex-toolbox",
+      "status": "repo-local",
+      "source": "this-repo",
+      "skills": [
+        "codex-toolbox"
+      ]
+    }
+  ],
+  "system_skills": [
+    "imagegen",
+    "openai-docs",
+    "plugin-creator",
+    "skill-creator",
+    "skill-installer"
+  ],
+  "global_skills": [
+    {
+      "name": "ppt-master",
+      "status": "installed",
+      "source_status": "manual-or-local"
+    },
+    {
+      "name": "vibe",
+      "status": "installed",
+      "source_status": "public-upstream",
+      "upstream": "https://github.com/foryourhealth111-pixel/Vibe-Skills.git"
+    },
+    {
+      "name": "vibe-upgrade",
+      "status": "installed",
+      "source_status": "public-upstream-linked"
+    }
+  ],
+  "plugin_skills": [
+    "browser"
+  ],
+  "document_skills": [
+    "docx",
+    "pdf",
+    "pptx"
+  ],
+  "matlab_skills": [
+    "matlab-agentic-toolkit:matlab-agentic-toolkit-setup",
+    "matlab-agentic-toolkit:matlab-build-app",
+    "matlab-agentic-toolkit:matlab-create-live-script",
+    "matlab-agentic-toolkit:matlab-debugging",
+    "matlab-agentic-toolkit:matlab-display-image",
+    "matlab-agentic-toolkit:matlab-install-products",
+    "matlab-agentic-toolkit:matlab-list-products",
+    "matlab-agentic-toolkit:matlab-review-code",
+    "matlab-agentic-toolkit:matlab-testing",
+    "matlab-agentic-toolkit:matlab-modernize-code",
+    "matlab-agentic-toolkit:matlab-design-digital-filter",
+    "matlab-agentic-toolkit:matlab-add-awgn",
+    "matlab-agentic-toolkit:matlab-model-serdes-systems",
+    "matlab-agentic-toolkit:matlab-map-database-objects",
+    "matlab-agentic-toolkit:matlab-read-database",
+    "matlab-agentic-toolkit:matlab-use-duckdb",
+    "matlab-agentic-toolkit:matlab-write-database",
+    "building-simulink-models",
+    "filing-bug-reports",
+    "generate-requirement-drafts",
+    "simulating-simulink-models",
+    "specifying-mbd-algorithms",
+    "specifying-plant-models",
+    "testing-simulink-models"
+  ]
+}

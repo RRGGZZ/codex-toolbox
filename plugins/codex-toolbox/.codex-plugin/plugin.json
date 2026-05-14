@@ -1,0 +1,41 @@
+{
+  "name": "codex-toolbox",
+  "version": "0.1.0",
+  "description": "Repo-local toolbox surface for documenting and partially wiring Codex skills, plugins, and MCP servers.",
+  "author": {
+    "name": "RRGGZZ"
+  },
+  "homepage": "https://github.com/RRGGZZ/codex-toolbox",
+  "repository": "https://github.com/RRGGZZ/codex-toolbox",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "toolbox",
+    "skills",
+    "mcp",
+    "plugins"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Codex Toolbox",
+    "shortDescription": "Repo-local toolbox docs and install guidance for this Codex setup",
+    "longDescription": "Codex Toolbox documents the current Codex environment, explains the relationships between skills, plugins, and MCP servers, and provides a small repo-local install surface plus optional MATLAB MCP host wiring guidance.",
+    "developerName": "RRGGZZ",
+    "category": "Engineering",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/RRGGZZ/codex-toolbox",
+    "privacyPolicyURL": "https://github.com/RRGGZZ/codex-toolbox",
+    "termsOfServiceURL": "https://github.com/RRGGZZ/codex-toolbox",
+    "defaultPrompt": [
+      "Show me the Codex tools documented in this repo.",
+      "Explain how the skills and MCP servers connect.",
+      "Verify the MATLAB MCP setup for this environment."
+    ],
+    "brandColor": "#145A32",
+    "screenshots": []
+  }
+}

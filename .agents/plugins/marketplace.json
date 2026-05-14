@@ -1,0 +1,20 @@
+{
+  "name": "codex-toolbox-local",
+  "interface": {
+    "displayName": "Codex Toolbox Local"
+  },
+  "plugins": [
+    {
+      "name": "codex-toolbox",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex-toolbox"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Engineering"
+    }
+  ]
+}
