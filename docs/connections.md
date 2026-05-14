@@ -54,5 +54,5 @@ flowchart TD
 ## Practical interpretation
 
 1. `codex-toolbox` becomes useful immediately when this repo is opened, because the repo-local skill and plugin metadata live inside the repo.
-2. The `matlab` MCP server still belongs to the user-global Codex host config, so this repo includes a helper installer for that wiring.
+2. The `matlab` MCP server still belongs to the user-global Codex host config, so this repo includes Linux/macOS and PowerShell helper installers for that wiring.
 3. Bundled system skills and the bundled `Browser` plugin are documented here because they are part of the real working environment, but they are not republished from this repository.

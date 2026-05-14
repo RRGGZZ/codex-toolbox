@@ -21,8 +21,10 @@ It has two goals:
   A repo-local skill that explains and manages this toolbox.
 - `plugins/codex-toolbox`
   A repo-local plugin shell with a marketplace entry.
+- `scripts/install.sh`
+  Linux/macOS installer for repo-local surfaces and optional MATLAB MCP wiring.
 - `scripts/install.ps1`
-  Windows installer for repo-local surfaces and optional MATLAB MCP wiring.
+  PowerShell installer for repo-local surfaces and optional MATLAB MCP wiring.
 
 ## Current scope
 
@@ -43,11 +45,21 @@ If you want Codex to use this repo as a toolbox source:
 
 1. Connect or open this repository in Codex.
 2. Use the repo-local skill: `$codex-toolbox`
-3. If you want the optional MATLAB MCP global config block added to `~/.codex/config.toml`, run:
+3. Verify the repo-local surfaces and, optionally, add a MATLAB MCP global config block to `~/.codex/config.toml`.
+
+Linux/macOS:
+
+```bash
+./scripts/install.sh
+```
+
+PowerShell:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
 ```
+
+For MATLAB MCP wiring on Linux, set `MATLAB_MCP_SERVER` and `MATLAB_ROOT` if auto-detection does not find your local installation.
 
 ## Main components covered
 
@@ -72,7 +84,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
 - `MATLAB / Simulink toolkit skills`
   - MATLAB app, debugging, testing, database, signal, image, wireless, and model-based-design skills
 
-See [docs/tool-inventory.md](/C:/Users/R/Documents/Codex/2026-05-14/codex-mcp-skill-https-github-com/docs/tool-inventory.md) for the full list.
+See [docs/tool-inventory.md](docs/tool-inventory.md) for the full list.
 
 ## Installation model
 
@@ -81,7 +93,7 @@ This repository is intentionally split into:
 - `Immediate repo-local discovery`
   Codex can discover `.agents/skills/codex-toolbox` and `.agents/plugins/marketplace.json` as soon as the repo is connected.
 - `Optional global host wiring`
-  The PowerShell installer can add or refresh the `matlab` MCP block in `~/.codex/config.toml` when the local MATLAB toolkit is present.
+  The shell and PowerShell installers can add or refresh the `matlab` MCP block in `~/.codex/config.toml` when the local MATLAB toolkit is present.
 - `Documented upstream installs`
   Public upstream items are listed with their source and install status.
 
@@ -93,6 +105,6 @@ This repository is intentionally split into:
 
 ## Files to read first
 
-- [docs/tool-inventory.md](/C:/Users/R/Documents/Codex/2026-05-14/codex-mcp-skill-https-github-com/docs/tool-inventory.md)
-- [docs/connections.md](/C:/Users/R/Documents/Codex/2026-05-14/codex-mcp-skill-https-github-com/docs/connections.md)
-- [docs/install-codex.md](/C:/Users/R/Documents/Codex/2026-05-14/codex-mcp-skill-https-github-com/docs/install-codex.md)
+- [docs/tool-inventory.md](docs/tool-inventory.md)
+- [docs/connections.md](docs/connections.md)
+- [docs/install-codex.md](docs/install-codex.md)

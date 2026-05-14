@@ -1,14 +1,15 @@
 {
   "generated_on": "2026-05-14",
-  "workspace_root": "C:\\Users\\R\\Documents\\Codex\\2026-05-14\\codex-mcp-skill-https-github-com",
-  "codex_home": "C:\\Users\\R\\.codex",
+  "workspace_root": "repo-relative",
+  "codex_home": "~/.codex",
   "mcp_servers": [
     {
       "name": "matlab",
       "status": "configured",
       "config_surface": "~/.codex/config.toml",
-      "command": "C:\\Users\\R\\.matlab\\agentic-toolkits\\bin\\matlab-mcp-core-server.exe",
-      "matlab_root": "D:\\Program Files\\MATLAB\\R2024b"
+      "command": "platform-specific: set MATLAB_MCP_SERVER or auto-detect ~/.matlab/agentic-toolkits/bin/matlab-mcp-core-server(.exe)",
+      "matlab_root": "platform-specific: set MATLAB_ROOT or auto-detect common MATLAB install roots",
+      "notes": "Original source environment used Windows MATLAB R2024b; installers are now parameterized for Linux/macOS/PowerShell hosts."
     }
   ],
   "mcp_resources": [
@@ -99,5 +100,24 @@
     "specifying-mbd-algorithms",
     "specifying-plant-models",
     "testing-simulink-models"
+  ],
+  "installers": [
+    {
+      "path": "scripts/install.sh",
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "purpose": "Verify repo-local surfaces and optionally write ~/.codex/config.toml MATLAB MCP block."
+    },
+    {
+      "path": "scripts/install.ps1",
+      "platforms": [
+        "windows",
+        "linux-with-powershell",
+        "macos-with-powershell"
+      ],
+      "purpose": "Verify repo-local surfaces and optionally write ~/.codex/config.toml MATLAB MCP block."
+    }
   ]
 }
